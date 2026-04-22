@@ -10,6 +10,25 @@ from sklearn.tree import DecisionTreeClassifier
 DATA_PATH = Path(__file__).resolve().parents[1] / "data" / "iris.csv"
 
 
+def get_new_flower_sample(feature_columns: list[str]) -> pd.DataFrame:
+    print("Enter a new flower sample to predict its species.")
+    values = []
+
+    for column in feature_columns:
+        while True:
+            user_input = input(f"{column}: ")
+            try:
+                value = float(user_input)
+            except ValueError:
+                print("Please enter a valid number.")
+                continue
+
+            values.append(value)
+            break
+
+    return pd.DataFrame([values], columns=feature_columns)
+
+
 def main() -> None:
     df = pd.read_csv(DATA_PATH)
 
@@ -47,6 +66,8 @@ def main() -> None:
     knn_accuracy = accuracy_score(y_test, knn_predictions)
     knn_report = classification_report(y_test, knn_predictions)
     knn_matrix = confusion_matrix(y_test, knn_predictions)
+    new_flower = get_new_flower_sample(feature_columns)
+    predicted_species = knn_model.predict(new_flower)[0]
 
     print("Training rows:", len(X_train))
     print("Testing rows:", len(X_test))
@@ -74,6 +95,11 @@ def main() -> None:
     print(knn_report)
     print("KNN confusion matrix:")
     print(knn_matrix)
+    print()
+
+    print("New flower sample:")
+    print(new_flower.to_string(index=False))
+    print(f"Predicted species: {predicted_species}")
 
 
 if __name__ == "__main__":
