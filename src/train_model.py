@@ -1,7 +1,7 @@
 from pathlib import Path
 
 import pandas as pd
-from sklearn.metrics import accuracy_score, classification_report
+from sklearn.metrics import accuracy_score, classification_report, confusion_matrix
 from sklearn.model_selection import train_test_split
 from sklearn.neighbors import KNeighborsClassifier
 from sklearn.tree import DecisionTreeClassifier
@@ -38,6 +38,7 @@ def main() -> None:
     decision_tree_predictions = decision_tree_model.predict(X_test)
     decision_tree_accuracy = accuracy_score(y_test, decision_tree_predictions)
     decision_tree_report = classification_report(y_test, decision_tree_predictions)
+    decision_tree_matrix = confusion_matrix(y_test, decision_tree_predictions)
 
     knn_model = KNeighborsClassifier()
     knn_model.fit(X_train, y_train)
@@ -45,6 +46,7 @@ def main() -> None:
     knn_predictions = knn_model.predict(X_test)
     knn_accuracy = accuracy_score(y_test, knn_predictions)
     knn_report = classification_report(y_test, knn_predictions)
+    knn_matrix = confusion_matrix(y_test, knn_predictions)
 
     print("Training rows:", len(X_train))
     print("Testing rows:", len(X_test))
@@ -64,8 +66,14 @@ def main() -> None:
 
     print("Decision Tree classification report:")
     print(decision_tree_report)
+    print("Decision Tree confusion matrix:")
+    print(decision_tree_matrix)
+    print()
+
     print("KNN classification report:")
     print(knn_report)
+    print("KNN confusion matrix:")
+    print(knn_matrix)
 
 
 if __name__ == "__main__":
